@@ -1,0 +1,53 @@
+spring:
+  application:
+    name: LovableApplication
+
+  datasource:
+    url: jdbc:postgresql://localhost:9010/pgvector-test
+    username: ${DB_USERNAME:user}
+    password: ${DB_PASSWORD:password}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+  ai:
+    openai:
+      api-key: ${OPENROUTER_API_KEY}
+      base-url: https://openrouter.ai/api
+      chat:
+        options:
+          model: ${AI_MODEL:google/gemini-2.0-flash}
+          temperature: 0.0
+
+jwt:
+  secret-key: ${JWT_SECRET}
+
+stripe:
+  api:
+    secret: ${STRIPE_SECRET}
+  webhook:
+    secret: ${STRIPE_WEBHOOK_SECRET}
+
+client:
+  url: http://localhost:8080
+
+logging:
+  level:
+    org.hibernate.SQL: DEBUG
+    org.hibernate.orm.jdbc.bind: TRACE
+    org.springframework.transaction: TRACE
+    org.springframework.orm.jpa: DEBUG
+    org.springframework.ai.chat.client: DEBUG
+
+minio:
+  url: http://localhost:9000
+  access-key: ${MINIO_ACCESS_KEY:minioadmin}
+  secret-key: ${MINIO_SECRET_KEY:minioadmin123}
+  project-bucket: projects
